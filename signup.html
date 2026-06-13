@@ -19,37 +19,40 @@
 
 <div class="page-shell">
 
+  <!-- SIDE PANEL -->
   <aside class="side-panel glass led-frame">
     <div>
       <div class="brand-row">
-        <div class="bolt-logo bolt-logo-lg">
-          <span class="bolt-spark bolt-spark-a"></span>
-          <span class="bolt-spark bolt-spark-b"></span>
+        <div class="bolt-logo">
           <div class="bolt-glow"></div>
-          <svg class="bolt-flicker" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path class="bolt-aura" d="M13 2 L4 14 H11 L9.5 22 L20 9 H12.5 L13 2 Z"/>
+          <svg class="bolt-flicker" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path class="bolt-core" d="M13 2 L4 14 H11 L9.5 22 L20 9 H12.5 L13 2 Z"/>
-            <path class="bolt-highlight" d="M11.5 5.5 L6 14 H10.5 L9 19.5 L17.5 9.5 H12.5 L13.5 3 Z"/>
           </svg>
+        </div>
+        <div>
+          <div class="brand-title">⚡ AUTH</div>
+          <div class="brand-sub">Secure Access</div>
         </div>
       </div>
 
       <h1 class="side-headline">Create your <span class="accent">secure account</span> in seconds.</h1>
       <p class="side-copy">
         Set a strong password and we'll handle the rest — your security score,
-        avatar, and session details update automatically as you type.
+        avatar, and session details are generated automatically as you type.
       </p>
     </div>
 
+    <!-- Live profile preview -->
     <div class="welcome-card glass" id="profilePreview">
       <div class="avatar" id="previewAvatar">?</div>
       <div class="welcome-text">
-        <strong id="previewEmail">your@email.com</strong>
-        <span id="previewHint">Preview updates live</span>
+        <strong id="previewName">Your name</strong>
+        <span id="previewEmail">your@email.com</span>
       </div>
     </div>
 
-    <div class="glass inner-glass" style="padding:18px 20px; border-radius: var(--radius-md); display:flex; flex-direction:column; gap:12px;">
+    <!-- Security score -->
+    <div class="glass" style="padding:18px 20px; border-radius: var(--radius-md); display:flex; flex-direction:column; gap:12px;">
       <div class="tips-title">Account Security Score</div>
       <div class="security-score-row" id="signupScoreRing">
         <div class="score-ring">
@@ -59,34 +62,27 @@
           </svg>
           <div class="ring-num">0</div>
         </div>
-        <span>A strong password and valid email improve your score instantly.</span>
+        <span>Fill in the form to improve your score — a strong password, full name, and email all count.</span>
       </div>
     </div>
 
-    <div class="tips-panel glass inner-glass">
+    <!-- Security tips -->
+    <div class="tips-panel glass">
       <div class="tips-title">Security Tips</div>
       <div class="tip-item"><span class="tip-icon">🧩</span><span>Mix uppercase, lowercase, numbers, and symbols for a stronger password.</span></div>
       <div class="tip-item"><span class="tip-icon">🚫</span><span>Avoid common words or patterns like "password123".</span></div>
     </div>
   </aside>
 
+  <!-- AUTH CARD -->
   <main class="auth-card glass led-frame">
     <div class="card-head">
       <div class="bolt-logo">
-        <span class="bolt-spark bolt-spark-a"></span>
         <div class="bolt-glow"></div>
-        <svg class="bolt-flicker" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path class="bolt-aura" d="M13 2 L4 14 H11 L9.5 22 L20 9 H12.5 L13 2 Z"/>
+        <svg class="bolt-flicker" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path class="bolt-core" d="M13 2 L4 14 H11 L9.5 22 L20 9 H12.5 L13 2 Z"/>
-          <path class="bolt-highlight" d="M11.5 5.5 L6 14 H10.5 L9 19.5 L17.5 9.5 H12.5 L13.5 3 Z"/>
         </svg>
       </div>
-
-      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
-        <a href="login.html" class="auth-tab" role="tab" data-transition-link>Sign in</a>
-        <a href="signup.html" class="auth-tab active" role="tab" aria-current="page">Sign up</a>
-      </div>
-
       <h2 class="card-title">Create account</h2>
       <p class="card-subtitle">Already have an account? <a href="login.html" data-transition-link>Sign in</a></p>
     </div>
@@ -94,9 +90,16 @@
     <form class="auth-form" id="signupForm" novalidate>
 
       <div class="field-group">
+        <label class="field-label" for="signupName">Full name</label>
+        <div class="input-wrap" id="signupNameWrap">
+          <input class="glass-input" type="text" id="signupName" placeholder="Jordan Reyes" autocomplete="name" required>
+        </div>
+        <div class="validation-msg" id="signupNameMsg"></div>
+      </div>
+
+      <div class="field-group">
         <label class="field-label" for="signupEmail">Email</label>
         <div class="input-wrap" id="signupEmailWrap">
-          <span class="input-shimmer"></span>
           <input class="glass-input" type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" required>
         </div>
         <div class="validation-msg" id="signupEmailMsg"></div>
@@ -108,7 +111,6 @@
           <span class="caps-warning" id="signupCapsWarning">Caps Lock is on</span>
         </label>
         <div class="input-wrap" id="signupPasswordWrap">
-          <span class="input-shimmer"></span>
           <input class="glass-input" type="password" id="signupPassword" placeholder="Create a password" autocomplete="new-password" required>
           <button class="input-icon-btn" type="button" id="signupPwdToggle" aria-label="Show password"></button>
         </div>
@@ -124,15 +126,12 @@
             <span class="strength-word"></span>
           </div>
         </div>
-        <div class="validation-msg exposure-pill" id="signupExposurePill">
-          <span>⚠️ Found in</span> <span class="pill-num">0</span> <span>breach databases</span>
-        </div>
+        <div class="validation-msg" id="signupExposurePill"></div>
       </div>
 
       <div class="field-group">
         <label class="field-label" for="signupConfirm">Confirm password</label>
         <div class="input-wrap" id="signupConfirmWrap">
-          <span class="input-shimmer"></span>
           <input class="glass-input" type="password" id="signupConfirm" placeholder="Re-enter your password" autocomplete="new-password" required>
           <button class="input-icon-btn" type="button" id="signupConfirmToggle" aria-label="Show password"></button>
         </div>
@@ -166,8 +165,9 @@
 
 </div>
 
+<!-- SUCCESS MODAL -->
 <div class="modal-overlay" id="successModal">
-  <div class="modal-card glass led-frame">
+  <div class="modal-card glass">
     <div class="check-circle">
       <svg viewBox="0 0 24 24"><path class="check-path" d="M5 13l4 4L19 7"/></svg>
     </div>
@@ -182,15 +182,22 @@
 <script src="script.js"></script>
 <script>
 (function () {
+  // Password visibility toggles
   document.getElementById('signupPwdToggle').innerHTML = eyeIcon();
   document.getElementById('signupConfirmToggle').innerHTML = eyeIcon();
   attachTogglePassword('signupPwdToggle', 'signupPassword');
   attachTogglePassword('signupConfirmToggle', 'signupConfirm');
-  attachCapsLockDetection('signupPassword', 'signupCapsWarning');
-  attachRipple(document.getElementById('signupSubmit'));
-  attachAutoSaveDraft(['signupEmail']);
-  attachInputGlow();
 
+  // Caps lock
+  attachCapsLockDetection('signupPassword', 'signupCapsWarning');
+
+  // Ripple
+  attachRipple(document.getElementById('signupSubmit'));
+
+  // Auto-save draft (excludes password fields)
+  attachAutoSaveDraft(['signupName', 'signupEmail']);
+
+  const nameInput = document.getElementById('signupName');
   const emailInput = document.getElementById('signupEmail');
   const pwdInput = document.getElementById('signupPassword');
   const confirmInput = document.getElementById('signupConfirm');
@@ -199,21 +206,39 @@
   let currentPwdScore = 0;
 
   function updatePreview() {
+    const name = nameInput.value.trim();
     const email = emailInput.value.trim();
+    document.getElementById('previewName').textContent = name || 'Your name';
     document.getElementById('previewEmail').textContent = email || 'your@email.com';
-    document.getElementById('previewHint').textContent = email ? 'Ready to secure' : 'Preview updates live';
-    renderAvatar(document.getElementById('previewAvatar'), email || '');
+    renderAvatar(document.getElementById('previewAvatar'), name || email || '');
   }
 
   function updateScore() {
     const score = computeSecurityScore({
       pwdScore: currentPwdScore,
+      hasName: !!nameInput.value.trim(),
       hasEmail: validateEmail(emailInput.value.trim()).valid,
       rememberMe: rememberInput.checked,
     });
     renderSecurityRing('signup', score);
   }
 
+  // Name validation
+  nameInput.addEventListener('input', () => {
+    updatePreview();
+    updateScore();
+    if (document.getElementById('signupNameWrap').classList.contains('error')) {
+      const { valid, msg } = validateName(nameInput.value.trim());
+      setFieldState('signupNameWrap', 'signupNameMsg', valid ? 'valid' : 'error', valid ? '' : msg);
+    }
+  });
+  nameInput.addEventListener('blur', () => {
+    if (!nameInput.value.trim()) return setFieldState('signupNameWrap', 'signupNameMsg', 'none');
+    const { valid, msg } = validateName(nameInput.value.trim());
+    setFieldState('signupNameWrap', 'signupNameMsg', valid ? 'valid' : 'error', msg);
+  });
+
+  // Email validation
   emailInput.addEventListener('input', () => {
     updatePreview();
     updateScore();
@@ -228,6 +253,7 @@
     setFieldState('signupEmailWrap', 'signupEmailMsg', valid ? 'valid' : 'error', valid ? 'Looks good' : msg);
   });
 
+  // Password strength + confirm match (live)
   pwdInput.addEventListener('input', () => {
     currentPwdScore = renderStrengthMeter('signup', pwdInput.value) || 0;
     updateScore();
@@ -244,20 +270,29 @@
 
   rememberInput.addEventListener('change', updateScore);
 
+  // Initial state
   updatePreview();
   updateScore();
 
+  // Submit
   const form = document.getElementById('signupForm');
   const submitBtn = document.getElementById('signupSubmit');
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
+    const name = nameInput.value.trim();
     const email = emailInput.value.trim();
     const pwd = pwdInput.value;
     const confirm = confirmInput.value;
+
     let hasError = false;
 
+    const nameCheck = validateName(name);
+    if (!nameCheck.valid) {
+      setFieldState('signupNameWrap', 'signupNameMsg', 'error', nameCheck.msg || 'Name is required');
+      hasError = true;
+    }
     const emailCheck = validateEmail(email);
     if (!emailCheck.valid) {
       setFieldState('signupEmailWrap', 'signupEmailMsg', 'error', emailCheck.msg || 'Email is required');
@@ -272,6 +307,7 @@
       setFieldState('signupConfirmWrap', 'signupConfirmMsg', 'error', matchCheck.msg || 'Please confirm your password');
       hasError = true;
     }
+
     if (hasError) return;
 
     submitBtn.classList.add('loading');
@@ -281,16 +317,17 @@
       submitBtn.classList.remove('loading');
       submitBtn.disabled = false;
 
+      // Save user
       const existing = store.users.findIndex(u => u.email.toLowerCase() === email.toLowerCase());
-      const userRecord = { email, password: pwd };
+      const userRecord = { name, email, password: pwd };
       if (existing >= 0) store.users[existing] = userRecord;
       else store.users.push(userRecord);
 
-      store.lastUser = { email };
+      store.lastUser = { name, email };
       saveStore(store);
       clearDraft();
 
-      document.getElementById('successTitle').textContent = 'You\'re all set!';
+      document.getElementById('successTitle').textContent = `Welcome, ${name}!`;
       document.getElementById('successText').textContent = 'Your account has been created successfully.';
       openModal('successModal');
     }, 900);

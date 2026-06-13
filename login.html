@@ -23,15 +23,15 @@
   <aside class="side-panel glass led-frame">
     <div>
       <div class="brand-row">
-        <div class="bolt-logo bolt-logo-lg">
-          <span class="bolt-spark bolt-spark-a"></span>
-          <span class="bolt-spark bolt-spark-b"></span>
+        <div class="bolt-logo">
           <div class="bolt-glow"></div>
-          <svg class="bolt-flicker" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path class="bolt-aura" d="M13 2 L4 14 H11 L9.5 22 L20 9 H12.5 L13 2 Z"/>
+          <svg class="bolt-flicker" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path class="bolt-core" d="M13 2 L4 14 H11 L9.5 22 L20 9 H12.5 L13 2 Z"/>
-            <path class="bolt-highlight" d="M11.5 5.5 L6 14 H10.5 L9 19.5 L17.5 9.5 H12.5 L13.5 3 Z"/>
           </svg>
+        </div>
+        <div>
+          <div class="brand-title">⚡ AUTH</div>
+          <div class="brand-sub">Secure Access</div>
         </div>
       </div>
 
@@ -61,21 +61,13 @@
   <main class="auth-card glass led-frame">
     <div class="card-head">
       <div class="bolt-logo">
-        <span class="bolt-spark bolt-spark-a"></span>
         <div class="bolt-glow"></div>
-        <svg class="bolt-flicker" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path class="bolt-aura" d="M13 2 L4 14 H11 L9.5 22 L20 9 H12.5 L13 2 Z"/>
+        <svg class="bolt-flicker" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path class="bolt-core" d="M13 2 L4 14 H11 L9.5 22 L20 9 H12.5 L13 2 Z"/>
-          <path class="bolt-highlight" d="M11.5 5.5 L6 14 H10.5 L9 19.5 L17.5 9.5 H12.5 L13.5 3 Z"/>
         </svg>
       </div>
-      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
-        <a href="login.html" class="auth-tab active" role="tab" aria-current="page">Sign in</a>
-        <a href="signup.html" class="auth-tab" role="tab" data-transition-link>Sign up</a>
-      </div>
-
       <h2 class="card-title">Sign in</h2>
-      <p class="card-subtitle">Don't have an account? <a href="signup.html" data-transition-link>Sign up</a></p>
+      <p class="card-subtitle">New here? <a href="signup.html" data-transition-link>Create an account</a></p>
     </div>
 
     <!-- Welcome back / profile preview -->
@@ -93,7 +85,6 @@
       <div class="field-group">
         <label class="field-label" for="loginEmail">Email</label>
         <div class="input-wrap" id="loginEmailWrap">
-          <span class="input-shimmer"></span>
           <input class="glass-input" type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required>
         </div>
         <div class="validation-msg" id="loginEmailMsg"></div>
@@ -105,7 +96,6 @@
           <span class="caps-warning" id="loginCapsWarning">Caps Lock is on</span>
         </label>
         <div class="input-wrap" id="loginPasswordWrap">
-          <span class="input-shimmer"></span>
           <input class="glass-input" type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
           <button class="input-icon-btn" type="button" id="loginPwdToggle" aria-label="Show password"></button>
         </div>
@@ -192,7 +182,6 @@
 
   // Ripple
   attachRipple(document.getElementById('loginSubmit'));
-  attachInputGlow();
 
   // Email validation
   const emailInput = document.getElementById('loginEmail');
@@ -262,14 +251,14 @@
       }
 
       resetFailedAttempts();
-      store.lastUser = { email: knownUser.email };
+      store.lastUser = { name: knownUser.name, email: knownUser.email };
       if (document.getElementById('rememberMe').checked) saveStore(store);
       recordLogin();
       saveStore(store);
 
       // Success modal
       const greeting = getTimeGreeting();
-      document.getElementById('successTitle').textContent = `${greeting}, ${getDisplayName(knownUser.email)}!`;
+      document.getElementById('successTitle').textContent = `${greeting}, ${knownUser.name || 'there'}!`;
       document.getElementById('successText').textContent = "You've signed in successfully. Redirecting you now...";
       openModal('successModal');
     }, 900);

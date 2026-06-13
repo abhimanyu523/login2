@@ -268,17 +268,12 @@ function debounce(fn, wait) {
 /* ============================================
    SECURITY SCORE (signup)
    ============================================ */
-function getDisplayName(email) {
-  if (!email) return 'there';
-  const local = email.split('@')[0];
-  return local ? local.charAt(0).toUpperCase() + local.slice(1) : 'there';
-}
-
-function computeSecurityScore({ pwdScore, hasEmail, rememberMe }) {
+function computeSecurityScore({ pwdScore, hasName, hasEmail, rememberMe }) {
   let score = 0;
-  score += pwdScore * 22;
-  if (hasEmail) score += 18;
-  if (!rememberMe) score += 10;
+  score += pwdScore * 15;       // up to 60
+  if (hasName) score += 10;
+  if (hasEmail) score += 15;
+  if (!rememberMe) score += 15; // not staying logged in = slightly more secure
   return Math.min(100, score);
 }
 
@@ -413,10 +408,10 @@ function renderWelcomeBack(containerId, switchHandler) {
 
   el.classList.remove('hidden');
   const avatarEl = el.querySelector('.avatar');
-  renderAvatar(avatarEl, store.lastUser.email);
+  renderAvatar(avatarEl, store.lastUser.name || store.lastUser.email);
 
   const greeting = getTimeGreeting();
-  el.querySelector('.welcome-text strong').textContent = `${greeting}, ${getDisplayName(store.lastUser.email)}`;
+  el.querySelector('.welcome-text strong').textContent = `${greeting}, ${store.lastUser.name || 'there'}`;
   el.querySelector('.welcome-text span').textContent = store.lastUser.email;
 
   const switchBtn = el.querySelector('.welcome-switch');
@@ -427,7 +422,6 @@ function renderWelcomeBack(containerId, switchHandler) {
     });
   }
 
-  // pre-fill email
   const emailInput = document.getElementById('loginEmail');
   if (emailInput) emailInput.value = store.lastUser.email;
 }
@@ -462,18 +456,6 @@ function renderStreak(elId) {
   if (!el) return;
   const streak = store.streak || 0;
   el.textContent = streak > 0 ? `🔥 ${streak} day${streak === 1 ? '' : 's'} login streak` : '';
-}
-
-/* ============================================
-   INPUT GLOW ON FOCUS
-   ============================================ */
-function attachInputGlow() {
-  document.querySelectorAll('.input-wrap').forEach(wrap => {
-    const input = wrap.querySelector('.glass-input');
-    if (!input) return;
-    input.addEventListener('focus', () => wrap.classList.add('is-focused'));
-    input.addEventListener('blur', () => wrap.classList.remove('is-focused'));
-  });
 }
 
 /* ============================================
